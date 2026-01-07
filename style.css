@@ -1,0 +1,213 @@
+:root {
+  --primary-color: #ff85a2;    /* Pink cerah */
+  --secondary-color: #fbb1bd;  /* Pink lembut */
+  --success-color: #4ade80;    /* Hijau pastel */
+  --danger-color: #f87171;     /* Merah pastel */
+  --bg-color: #fff0f3;         /* Background pink sangat muda */
+  --card-bg: #ffffff;          /* Putih bersih */
+  --text-main: #5c2d3a;        /* Coklat kemerahan gelap (agar kontras) */
+  --text-muted: #a38089;       /* Pink abu-abu */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image: radial-gradient(#ffb3c1 0.5px, transparent 0.5px);
+  background-size: 20px 20px; /* Pola titik-titik halus */
+  color: var(--text-main);
+  font-family: 'Quicksand', sans-serif; /* Font bulat lebih cocok untuk tema pink */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  padding: 40px 30px;
+  border-radius: 30px;
+  box-shadow: 0 15px 35px rgba(255, 133, 162, 0.2);
+}
+
+h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  text-align: center;
+  background: linear-gradient(to right, #ff758f, #ffb3c1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Saldo Utama */
+.balance-container {
+  background: linear-gradient(135deg, #fff5f7 0%, #ffe0e6 100%);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 25px;
+  border: 2px solid #fff;
+}
+
+.balance-container h4 {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+#balance {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ff4d6d;
+}
+
+/* Box In & Out */
+.inc-exp-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.inc-exp-container > div {
+  background: white;
+  padding: 15px;
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid #ffe5ec;
+  box-shadow: 0 4px 10px rgba(255, 182, 193, 0.1);
+}
+
+.inc-exp-container h4 {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.money {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 5px;
+}
+
+.money.plus { color: #2d6a4f; }
+.money.minus { color: #c9184a; }
+
+/* List Transaksi */
+h3 {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: var(--text-main);
+  padding-left: 5px;
+  border-left: 4px solid var(--primary-color);
+}
+
+.list {
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 25px;
+  padding-right: 8px;
+}
+
+/* Scrollbar Custom Pink */
+.list::-webkit-scrollbar { width: 5px; }
+.list::-webkit-scrollbar-thumb { background: var(--secondary-color); border-radius: 10px; }
+
+.list li {
+  background: #fff;
+  margin-bottom: 12px;
+  padding: 15px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #fff0f3;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  transition: all 0.3s ease;
+}
+
+.list li:hover {
+  transform: scale(1.02);
+  border-color: var(--secondary-color);
+}
+
+.list li.plus { border-right: 5px solid var(--success-color); }
+.list li.minus { border-right: 5px solid var(--danger-color); }
+
+.delete-btn {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-size: 10px;
+  margin-left: 10px;
+  opacity: 0.6;
+}
+
+.delete-btn:hover { opacity: 1; }
+
+/* Form Input */
+.form-control { margin-bottom: 15px; }
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding-left: 5px;
+}
+
+input {
+  width: 100%;
+  background: #fffafa;
+  border: 2px solid #ffe5ec;
+  border-radius: 15px;
+  padding: 12px 15px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s;
+}
+
+input:focus {
+  border-color: var(--primary-color);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 133, 162, 0.1);
+}
+
+.btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(to right, #ff758f, #ff85a2);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(255, 117, 143, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(255, 117, 143, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
